@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.frontend.controller.ProcessController">
+
+    <left>
+        <VBox spacing="15" style="-fx-padding: 15; -fx-background-color: #ecf0f1;" prefWidth="250">
+            <Label text="Статистика системы"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+            <VBox spacing="10">
+                <!-- CPU -->
+                <VBox spacing="3">
+                    <HBox spacing="5" alignment="CENTER_LEFT">
+                        <Label text="CPU:"
+                               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="cpuLabel"
+                               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+                    </HBox>
+                    <ProgressBar fx:id="cpuBar" prefHeight="6"/>
+                </VBox>
+
+                <!-- RAM -->
+                <VBox spacing="3">
+                    <HBox spacing="5" alignment="CENTER_LEFT">
+                        <Label text="RAM:"
+                               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="ramLabel"
+                               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+                    </HBox>
+                    <ProgressBar fx:id="ramBar" prefHeight="6"/>
+                </VBox>
+
+                <!-- Disk -->
+                <VBox spacing="3">
+                    <HBox spacing="5" alignment="CENTER_LEFT">
+                        <Label text="Disk:"
+                               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="diskLabel"
+                               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+                    </HBox>
+                    <ProgressBar fx:id="diskBar" prefHeight="6"/>
+                </VBox>
+
+                <!-- Network -->
+                <VBox spacing="3">
+                    <HBox spacing="5" alignment="CENTER_LEFT">
+                        <Label text="Network:"
+                               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="netLabel"
+                               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+                    </HBox>
+                    <ProgressBar fx:id="netBar" prefHeight="6"/>
+                </VBox>
+            </VBox>
+
+            <!-- Разделитель и информация о лимитах -->
+            <Separator style="-fx-padding: 5 0 5 0;"/>
+
+            <VBox spacing="5">
+                <Label text="Текущие лимиты:"
+                       style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+                <Label fx:id="cpuLimitLabel"
+                       style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d;"/>
+                <Label fx:id="ramLimitLabel"
+                       style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d;"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="10" style="-fx-padding: 15;">
+            <!-- Заголовок и поиск в одной строке -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <!-- Заголовок и счетчик процессов -->
+                <VBox spacing="2">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Процессы"
+                               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <HBox spacing="5" alignment="CENTER_RIGHT">
+                            <Label fx:id="processCountLabel"
+                                   style="-fx-text-fill: #2c3e50; -fx-font-weight: bold; -fx-font-size: 13px;"/>
+                            <Label text="процессов"
+                                   style="-fx-text-fill: #7f8c8d; -fx-font-size: 13px;"/>
+                        </HBox>
+                    </HBox>
+
+                    <!-- Поиск -->
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="searchField"
+                                   promptText="Поиск по PID или имени..."
+                                   style="-fx-pref-width: 350px; -fx-font-size: 13px;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="Обновление:"
+                               style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+                        <Label fx:id="updateIntervalLabel"
+                               style="-fx-text-fill: #2c3e50; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+
+            <!-- Таблица на всю ширину -->
+            <TableView fx:id="table" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="pidCol" text="PID"
+                                 prefWidth="80"
+                                 style="-fx-alignment: CENTER;"/>
+                    <TableColumn fx:id="nameCol" text="Имя процесса"
+                                 prefWidth="450"/>
+                    <TableColumn fx:id="cpuCol" text="CPU %"
+                                 prefWidth="120"
+                                 style="-fx-alignment: CENTER_RIGHT;"/>
+                    <TableColumn fx:id="ramCol" text="RAM %"
+                                 prefWidth="120"
+                                 style="-fx-alignment: CENTER_RIGHT;"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+            </TableView>
+
+            <VBox fx:id="notificationContainer"
+                  spacing="5"
+                  style="-fx-padding: 5px; -fx-alignment: CENTER_RIGHT;"
+                  maxHeight="100">
+            </VBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

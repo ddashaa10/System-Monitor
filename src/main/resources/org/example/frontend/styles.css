@@ -1,0 +1,242 @@
+/* styles.css */
+.menu-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 10px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+}
+
+.menu-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-background-radius: 5px;
+}
+
+.menu-button:focused {
+    -fx-background-color: rgba(255, 255, 255, 0.2);
+    -fx-background-radius: 5px;
+}
+
+/* Стили для прогресс-баров */
+.progress-bar-warning {
+    -fx-accent: #f39c12;
+}
+
+.progress-bar-danger {
+    -fx-accent: #e74c3c;
+}
+
+/* Стили для уведомлений */
+.notification-success {
+    -fx-background-color: #27ae60;
+    -fx-text-fill: white;
+    -fx-padding: 8px;
+    -fx-background-radius: 5px;
+}
+
+.notification-warning {
+    -fx-background-color: #f39c12;
+    -fx-text-fill: white;
+    -fx-padding: 8px;
+    -fx-background-radius: 5px;
+}
+
+.notification-error {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+    -fx-padding: 8px;
+    -fx-background-radius: 5px;
+}
+
+/* Стили для таблиц */
+.table-view {
+    -fx-table-cell-border-color: transparent;
+    -fx-table-header-border-color: #bdc3c7;
+}
+
+.table-view .column-header {
+    -fx-background-color: #ecf0f1;
+    -fx-font-weight: bold;
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #f9f9f9;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #e3f2fd;
+}
+
+/* Стили для кнопок */
+.btn-primary {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #2980b9;
+}
+
+.btn-danger {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #c0392b;
+}
+
+.btn-success {
+    -fx-background-color: #27ae60;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+
+.btn-success:hover {
+    -fx-background-color: #219653;
+}
+
+/* Стили для полей ввода */
+.text-field {
+    -fx-padding: 5px;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+}
+
+.text-field:focused {
+    -fx-border-color: #3498db;
+    -fx-effect: dropshadow(gaussian, rgba(52, 152, 219, 0.3), 5, 0, 0, 0);
+}
+
+/* Стили для чартов */
+.chart {
+    -fx-padding: 10px;
+}
+
+.chart-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.axis-label {
+    -fx-font-weight: bold;
+}
+
+.notification-label {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+    -fx-padding: 8px 12px;
+    -fx-background-radius: 8px;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 5, 0, 0, 2);
+    -fx-wrap-text: true;
+    -fx-max-width: 230px;
+}
+
+.notification-label-warning {
+    -fx-background-color: #f39c12;
+    -fx-text-fill: white;
+    -fx-padding: 8px 12px;
+    -fx-background-radius: 8px;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 5, 0, 0, 2);
+    -fx-wrap-text: true;
+    -fx-max-width: 230px;
+}
+
+.notification-label-info {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-padding: 8px 12px;
+    -fx-background-radius: 8px;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 5, 0, 0, 2);
+    -fx-wrap-text: true;
+    -fx-max-width: 230px;
+}
+/* Дополнительные стили для компактной статистики */
+.compact-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.compact-progress {
+    -fx-pref-height: 6px;
+}
+
+/* Стили для таблицы */
+.table-view {
+    -fx-table-cell-border-color: transparent;
+    -fx-table-header-border-color: #d5d8dc;
+    -fx-background-color: white;
+}
+
+.table-view .column-header {
+    -fx-background-color: #f8f9fa;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-text-fill: #2c3e50;
+    -fx-border-color: #d5d8dc;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 8px 5px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #f8f9fa;
+}
+
+.table-view .table-cell {
+    -fx-padding: 6px 5px;
+    -fx-font-size: 13px;
+    -fx-border-color: transparent;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: transparent;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #f9f9f9;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #e8f4fd;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+/* Стили для уведомлений */
+.notification-pane {
+    -fx-background-color: linear-gradient(to bottom, #e74c3c, #c0392b);
+    -fx-text-fill: white;
+    -fx-padding: 8px 10px;
+    -fx-background-radius: 6px;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4, 0, 0, 2);
+    -fx-border-color: #ffffff20;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+}

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="20"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.frontend.controller.AnalyticsController"
+      style="-fx-padding: 20;">
+
+    <Label text="Аналитика загрузки системы"
+           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <VBox spacing="15">
+        <Label text="Загрузка процессора (CPU)"
+               style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+        <LineChart fx:id="cpuChart" prefHeight="250" legendVisible="false">
+            <xAxis>
+                <NumberAxis fx:id="cpuXAxis" label="Время (секунды)" tickLabelFill="#34495e"/>
+            </xAxis>
+            <yAxis>
+                <NumberAxis label="Процент загрузки" tickLabelFill="#34495e" upperBound="100"/>
+            </yAxis>
+        </LineChart>
+    </VBox>
+
+    <VBox spacing="15">
+        <Label text="Использование памяти (RAM)"
+               style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+        <LineChart fx:id="ramChart" prefHeight="250" legendVisible="false">
+            <xAxis>
+                <NumberAxis fx:id="ramXAxis" label="Время (секунды)" tickLabelFill="#34495e"/>
+            </xAxis>
+            <yAxis>
+                <NumberAxis label="Процент использования" tickLabelFill="#34495e" upperBound="100"/>
+            </yAxis>
+        </LineChart>
+    </VBox>
+
+    <GridPane hgap="30" vgap="15" style="-fx-padding: 15; -fx-background-color: #ecf0f1; -fx-background-radius: 10;">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="200"/>
+            <ColumnConstraints prefWidth="200"/>
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints prefHeight="30"/>
+            <RowConstraints prefHeight="30"/>
+        </rowConstraints>
+
+        <Label text="Статистика CPU:"
+               style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"
+               GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <Label fx:id="avgCpuLabel"
+               GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Статистика RAM:"
+               style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"
+               GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <Label fx:id="avgRamLabel"
+               GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Максимальная загрузка CPU:"
+               style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"
+               GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <Label fx:id="maxCpuLabel"
+               GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Максимальное использование RAM:"
+               style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"
+               GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <Label fx:id="maxRamLabel"
+               GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+</VBox>
